@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program ZDRAVÝ KROV – Sanako</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Roboto:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+  :root {
+    --cream: #FDFBF3;
+    --dark: #021228;
+    --forest: #000916;
+    --moss: #06A10C;
+    --amber: #f1a102;
+    --amber-light: #E9C785;
+    --warm-white: #ffffff;
+    --text-muted: #69727d;
+    --border: rgba(2,18,40,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--dark);
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── WARNING BAR ── */
+  .warning-bar {
+    background: var(--forest);
+    color: var(--cream);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .warning-bar span {
+    color: var(--amber-light);
+    font-weight: 600;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-google-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0 4px 16px;
+    border-left: 1px solid var(--border);
+  }
+  .nav-badge-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nav-badge-stars {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+  }
+  .nav-badge-score {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1;
+  }
+  .nav-badge-score strong { color: var(--dark); font-size: 12px; }
+  @media (max-width: 540px) { .nav-google-badge { display: none; } }
+  .nav-cta {
+    background: #06A10C;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: background-color .3s ease, color .3s ease, box-shadow .3s ease, border-color .3s ease, transform .3s ease;
+  }
+  .nav-cta:hover { background: #016F05; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--cream);
+    color: var(--dark);
+    padding: 80px 48px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(210,153,38,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(210,153,38,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(115deg, #D29926 33%, #76522E 100%);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    padding: 0.25em 0.7em;
+    border-radius: 10px 0px 10px 0px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: clamp(38px, 6vw, 74px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .hero h1 strong {
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* VIDEO placeholder */
+  .video-wrapper {
+    max-width: 900px;
+    margin: 0 auto 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .video-placeholder {
+    background: rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .video-placeholder:hover { background: rgba(0,0,0,0.09); }
+  .play-btn {
+    width: 68px; height: 68px;
+    background: var(--amber);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .play-btn svg { margin-left: 5px; }
+  .video-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .hero-checks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 28px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-checks li {
+    list-style: none;
+    font-size: 15px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-checks li::before {
+    content: '✓';
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .hero-cta-wrap {
+    position: relative;
+    z-index: 1;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: #06A10C;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 18px 44px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 100px;
+    transition: background-color .3s ease, color .3s ease, box-shadow .3s ease, border-color .3s ease, transform .3s ease;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: #016F05; transform: translateY(-1px); }
+  .btn-note {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── SECTION SHARED ── */
+  .section {
+    padding: 80px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: linear-gradient(115deg, #D29926 33%, #76522E 100%);
+    padding: 0.25em 0.7em;
+    border-radius: 10px 0px 10px 0px;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3.5vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--dark);
+  }
+  .section-title em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .section-intro {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 720px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── LUCIDE ICONS ── */
+  svg[data-lucide] {
+    display: inline-flex;
+    vertical-align: middle;
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .risk-icon svg[data-lucide] {
+    width: 32px; height: 32px;
+  }
+  .offer-item-name svg[data-lucide] {
+    width: 18px; height: 18px;
+    flex-shrink: 0;
+  }
+  .btn-note svg[data-lucide] {
+    width: 13px; height: 13px;
+    stroke: var(--text-muted);
+    margin-right: 2px;
+  }
+  .warning-bar svg[data-lucide] {
+    width: 13px; height: 13px;
+    stroke: var(--amber-light);
+  }
+  .who-photo-placeholder svg[data-lucide] {
+    width: 80px; height: 80px;
+    opacity: 0.3;
+  }
+
+  /* ── PROBLEM SECTION ── */
+  .problem-bg {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .risks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+  .risk-card {
+    background: var(--warm-white);
+    padding: 28px 26px;
+  }
+  .risk-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .risk-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+  .risk-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* pain/gain columns */
+  .pain-gain {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .pg-box {
+    padding: 28px;
+    border: 1px solid var(--border);
+  }
+  .pg-box.pain { border-left: 3px solid #c0392b; }
+  .pg-box.gain { border-left: 3px solid var(--moss); }
+  .pg-box h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+  .pg-box ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .pg-box ul li {
+    font-size: 14px;
+    line-height: 1.5;
+    padding-left: 20px;
+    position: relative;
+    color: var(--dark);
+  }
+  .pain li::before { content: '✗'; position: absolute; left: 0; color: #c0392b; font-weight: 700; }
+  .gain li::before { content: '✓'; position: absolute; left: 0; color: var(--moss); font-weight: 700; }
+
+  /* ── CONSEQUENCES ── */
+  .consequences-bg {
+    background: var(--cream);
+    color: var(--dark);
+  }
+  .consequences-bg .section-title { color: var(--dark); }
+  .consequences-bg .section-intro { color: var(--text-muted); }
+  .cons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cons-item {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .cons-num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: rgba(210,153,38,0.35);
+    line-height: 1;
+  }
+  .cons-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .cons-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── SOLUTION / PROGRAM ── */
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    padding: 24px 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    align-items: start;
+    background: #ffffff;
+  }
+  .step:last-child { border-bottom: 1px solid var(--border); }
+  .step-num {
+    width: 48px; height: 48px;
+    background: var(--forest);
+    color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    flex-shrink: 0;
+    border-radius: 12px;
+  }
+  .step-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+  .step-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ── OFFER BOX ── */
+  .offer-section {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .offer-box {
+    border: 2px solid var(--forest);
+    padding: 48px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    border-radius: 16px;
+  }
+  .offer-box::before {
+    content: 'POUZE 4 MÍSTA MĚSÍČNĚ';
+    position: absolute;
+    top: -14px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(115deg, #D29926 33%, #76522E 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 5px 16px;
+    border-radius: 10px 0px 10px 0px;
+    white-space: nowrap;
+  }
+  .offer-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3.5vw, 38px);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+  .offer-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+  .offer-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+    text-align: left;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .offer-items li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+  .offer-items li:last-child { border-bottom: none; }
+  .offer-item-name {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--dark);
+    font-weight: 400;
+  }
+  .offer-item-name span { font-size: 18px; }
+  .offer-price {
+    font-weight: 700;
+    color: var(--moss);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .offer-total {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 580px;
+    margin: 0 auto 36px;
+  }
+  .offer-total-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .offer-total-price {
+    text-align: right;
+  }
+  .offer-total-was {
+    font-size: 12px;
+    color: rgba(245,240,232,0.5);
+    text-decoration: line-through;
+  }
+  .offer-total-free {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    color: var(--amber-light);
+  }
+
+  /* ── CREDIBILITY ── */
+  .cred-bg {
+    background: var(--warm-white);
+    color: var(--dark);
+  }
+  .cred-bg .section-title { color: var(--dark); }
+  .cred-bg .section-intro { color: var(--text-muted); }
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .stat {
+    flex: 1;
+    min-width: 140px;
+    padding: 28px 24px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .stat-num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 44px;
+    color: var(--amber);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  /* ── CLIENT LOGOS SECTION ── */
+  .clients-block {
+    margin-top: 48px;
+    margin-bottom: 56px;
+  }
+  .clients-heading {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 600;
+    color: #D29926;
+    margin-bottom: 32px;
+    line-height: 1.4;
+  }
+  .clients-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .client-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 0 8px;
+  }
+  .client-logo img {
+    height: auto;
+    width: auto;
+    max-height: 56px;
+    max-width: 170px;
+    filter: grayscale(100%) opacity(0.5);
+    transition: filter 0.2s;
+  }
+  .client-logo.prominent img {
+    max-height: 90px;
+    max-width: 200px;
+  }
+  .client-logo img:hover {
+    filter: grayscale(0%) opacity(1);
+  }
+  .clients-note {
+    margin-top: 24px;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 780px;
+  }
+  @media (max-width: 768px) {
+    .clients-row { flex-wrap: wrap; justify-content: center; gap: 20px 28px; padding: 20px 0; }
+    .client-logo { min-width: 90px; flex: none; padding: 0 4px; }
+    .clients-heading { font-size: 18px; }
+  }
+  @media (max-width: 480px) {
+    .client-logo img { max-height: 28px; max-width: 90px; }
+    .client-logo.prominent img { max-height: 40px; max-width: 110px; }
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .testimonial {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px 22px;
+    box-shadow: 0 1px 6px rgba(2,18,40,0.06);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .testimonial-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .testimonial-author-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .testimonial-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+  .testimonial-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+  .testimonial-google-logo {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+  .testimonial-stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+  .testimonial-stars img {
+    width: 16px;
+    height: 16px;
+  }
+  .testimonial-text {
+    font-size: 14px;
+    color: #3c4043;
+    line-height: 1.65;
+  }
+  .testimonial-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .testimonial-tag {
+    font-size: 12px;
+    background: #f1f3f4;
+    color: #3c4043;
+    border-radius: 20px;
+    padding: 3px 10px;
+  }
+
+  /* ── WHO ── */
+  .who-bg {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .who-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .who-photo {
+    background: var(--forest);
+    aspect-ratio: 4/5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  .who-photo-placeholder {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    opacity: 0.15;
+  }
+  .who-name-card {
+    position: relative;
+    z-index: 1;
+    background: var(--amber);
+    color: white;
+    padding: 12px 20px;
+    width: 100%;
+    text-align: center;
+    border-radius: 10px;
+  }
+  .who-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .who-title { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+  .who-text h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 20px;
+  }
+  .who-text p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .who-text p strong { color: var(--dark); }
+
+  /* ── FORM ── */
+  .form-section {
+    background: var(--cream);
+    color: var(--dark);
+    padding: 80px 48px;
+  }
+  .form-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .form-header { text-align: center; margin-bottom: 48px; }
+  /* section-label pill handles its own color */
+  .form-header .section-title { color: var(--dark); }
+  .form-header .section-intro { color: var(--text-muted); margin-bottom: 0; }
+  .form-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 40px;
+    border-radius: 16px;
+  }
+  .form-guarantees {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .form-guarantee {
+    background: rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 100px;
+  }
+  .form-guarantee::before { content: '✓'; color: var(--amber); font-weight: 700; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--dark);
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 10px;
+  }
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D29926' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+  .form-group select option { background: #ffffff; color: var(--dark); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--amber);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(2,18,40,0.3); }
+  .form-submit {
+    width: 100%;
+    background: #06A10C;
+    color: white;
+    border: none;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 18px;
+    cursor: pointer;
+    margin-top: 8px;
+    border-radius: 100px;
+    transition: background-color .3s ease, color .3s ease, box-shadow .3s ease, border-color .3s ease, transform .3s ease;
+    letter-spacing: 0.01em;
+  }
+  .form-submit:hover { background: #016F05; }
+  .form-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  footer a { color: var(--text-muted); text-decoration: none; }
+  footer a:hover { color: var(--amber); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero h1    { animation: fadeUp 0.7s ease both; }
+  .hero-sub   { animation: fadeUp 0.7s 0.15s ease both; }
+  .hero-checks{ animation: fadeUp 0.7s 0.25s ease both; }
+  .hero-cta-wrap { animation: fadeUp 0.7s 0.35s ease both; }
+  .video-wrapper { animation: fadeUp 0.7s 0.1s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .section { padding: 70px 36px; }
+    .hero { padding: 70px 36px 60px; }
+    .form-section { padding: 70px 36px; }
+  }
+  @media (max-width: 768px) {
+    .section { padding: 60px 24px; }
+    .hero { padding: 60px 24px 50px; }
+    .form-section { padding: 60px 24px; }
+    .who-inner { grid-template-columns: 1fr; }
+    .pain-gain { grid-template-columns: 1fr; }
+    .risks-grid { grid-template-columns: repeat(2, 1fr); }
+    .offer-box { padding: 40px 28px; }
+  }
+  @media (max-width: 540px) {
+    .nav-google-badge { display: none; }
+  }
+  @media (max-width: 480px) {
+    .section { padding: 48px 20px; }
+    .hero { padding: 48px 20px 40px; }
+    .form-section { padding: 48px 20px; }
+    .risks-grid { grid-template-columns: 1fr; }
+    .offer-box { padding: 32px 16px; }
+    .offer-items li { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .cons-item { grid-template-columns: 40px 1fr; gap: 14px; }
+    .cons-num { font-size: 28px; }
+    .stats-row { flex-direction: column; }
+    .form-box { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WARNING BAR -->
+<div class="warning-bar">
+  <i data-lucide="zap"></i> <span>OMEZENÁ NABÍDKA</span> — pouze pro majitele domů a chalup &nbsp;·&nbsp; <span>4 místa měsíčně</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <img src="sanako_logo_final.svg" alt="SANAKO" style="height:50px; width:auto;">
+    <div class="nav-google-badge">
+      <img src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google" width="32" height="32" loading="lazy">
+      <div class="nav-badge-inner">
+        <div class="nav-badge-stars">
+          <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="" width="20" height="20" loading="lazy">
+          <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="" width="20" height="20" loading="lazy">
+          <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="" width="20" height="20" loading="lazy">
+          <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="" width="20" height="20" loading="lazy">
+          <img src="https://cdn.trustindex.io/assets/platform/Google/star/h.svg" alt="" width="20" height="20" loading="lazy">
+        </div>
+        <span class="nav-badge-score"><strong>4.3</strong> Google recenze</span>
+      </div>
+    </div>
+  </div>
+  <a href="#form" class="nav-cta">Chci místo zdarma →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Program ZDRAVÝ KROV · Zdarma pro majitele domů</div>
+  <h1>Krov je srdce vašeho domu.<br><em>Víte, v jakém je stavu?</em></h1>
+  <p class="hero-sub">Dřevěný krov pracuje v tichosti – roky, bez povšimnutí. Červotoč, vlhkost a dřevomorka neposílají varování. Proto jsme vytvořili program <strong>ZDRAVÝ KROV</strong> – ve kterém vám zdarma zkontrolujeme a diagnostikujeme krov, aby váš dům fungoval správně a bezpečně.</p>
+
+  <!-- VIDEO placeholder — nahradit skutečným videem -->
+  <div class="video-wrapper">
+    <div class="video-placeholder">
+      <div class="play-btn">
+        <svg width="22" height="26" viewBox="0 0 22 26" fill="none">
+          <path d="M2 2l18 11L2 24V2z" fill="white"/>
+        </svg>
+      </div>
+      <div class="video-label">Petr Novák — pozvání do programu ZDRAVÝ KROV</div>
+    </div>
+  </div>
+
+  <ul class="hero-checks">
+    <li>Odborná prohlídka krovu přímo u vás</li>
+    <li>Písemná zpráva o stavu zdarma</li>
+    <li>Bez závazku objednání sanace</li>
+    <li>Hradíte pouze cestovné — 300 až 1 800 Kč dle vzdálenosti</li>
+  </ul>
+
+  <div class="hero-cta-wrap">
+    <a href="#form" class="btn-primary">Zapojit se do programu ZDARMA →</a>
+    <span class="btn-note"><i data-lucide="lock"></i> Diagnostika zdarma · Cestovné 300 až 1 800 Kč · Zbývají poslední místa</span>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<div class="problem-bg">
+<section class="section">
+  <div class="section-label">Proč to řešit</div>
+  <h2 class="section-title">Nejčastější skrytá rizika<br><em>krovů v rodinných domech</em></h2>
+  <p class="section-intro">Krov je za podhledem, za střechou, za roky izolací. A přitom nese celou váhu střechy i bezpečnost vaší rodiny.</p>
+
+  <div class="risks-grid">
+    <div class="risk-card">
+      <span class="risk-icon"><i data-lucide="bug"></i></span>
+      <div class="risk-title">Červotoč & dřevokazný hmyz</div>
+      <div class="risk-desc">Pracuje uvnitř dřeva 5–15 let. Trám může být zvenku zdravý a zevnitř dutý — bez odborné kontroly to nezjistíte.</div>
+    </div>
+    <div class="risk-card">
+      <span class="risk-icon"><i data-lucide="biohazard"></i></span>
+      <div class="risk-title">Dřevomorka & plísně</div>
+      <div class="risk-desc">Dokáží snížit nosnost trámu na zlomek za 2 roky a šíří spory vzdušnou cestou do obytných prostor.</div>
+    </div>
+    <div class="risk-card">
+      <span class="risk-icon"><i data-lucide="droplets"></i></span>
+      <div class="risk-title">Skrytá vlhkost & průsaky</div>
+      <div class="risk-desc">Kondenzace a průsaky krytinou ničí nosné trámy, aniž by to bylo vidět ze stropu.</div>
+    </div>
+    <div class="risk-card">
+      <span class="risk-icon"><i data-lucide="triangle-alert"></i></span>
+      <div class="risk-title">Oslabené spoje & statika</div>
+      <div class="risk-desc">Povolené tesařské spoje a prasklé trámy nejsou vidět bez odborné prohlídky. Riziko selhání roste každou zimou.</div>
+    </div>
+  </div>
+
+  <div class="pain-gain">
+    <div class="pg-box pain">
+      <h3>Nechci zažít</h3>
+      <ul>
+        <li>Zjistit problém až při opravě střechy za statisíce</li>
+        <li>Platit celou škodu ze své kapsy, pojišťovna odmítne plnit</li>
+        <li>Rodina dýchá vzduch plný spor a plísní</li>
+        <li>Odhadce při refinancování strhne hodnotu nemovitosti</li>
+      </ul>
+    </div>
+    <div class="pg-box gain">
+      <h3>Chci mít jistotu</h3>
+      <ul>
+        <li>Vědět, že krov je v pořádku — s písemnou zprávou v ruce</li>
+        <li>Zachytit problém včas, dokud stojí zlomek nákladů</li>
+        <li>Klid, že střecha vydrží dalších 30 let</li>
+        <li>Pokud je problém, vyřešit ho teď — ne za 5 let</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center">
+    <a href="#form" class="btn-primary">Chci prohlídku zdarma →</a>
+  </div>
+</section>
+</div>
+
+<!-- CONSEQUENCES -->
+<div class="consequences-bg">
+<section class="section">
+  <div class="section-label">Co se stane, když to budete ignorovat</div>
+  <h2 class="section-title">Toto nejsou výjimky.<br>Jsou to nejčastější příběhy.</h2>
+  <p class="section-intro">Se kterými se setkáváme u majitelů, kteří čekali příliš dlouho.</p>
+
+  <div class="cons-list">
+    <div class="cons-item">
+      <div class="cons-num">01</div>
+      <div>
+        <div class="cons-title">Propadnutí střechy při zatížení sněhem</div>
+        <div class="cons-desc">Poškozený trám, který léta „vydržel", nevydrží mimořádnou zimní zátěž. Škoda přes půl milionu v řádu hodin. Pojišťovna odmítne plnit — zanedbání údržby.</div>
+      </div>
+    </div>
+    <div class="cons-item">
+      <div class="cons-num">02</div>
+      <div>
+        <div class="cons-title">Plíseň se rozšíří do obytných prostor</div>
+        <div class="cons-desc">Dřevomorka a vzduchové spory cestují izolací do vašeho obývacího pokoje. Alergická reakce, astma, zdravotní problémy pro celou rodinu.</div>
+      </div>
+    </div>
+    <div class="cons-item">
+      <div class="cons-num">03</div>
+      <div>
+        <div class="cons-title">Pojišťovna odmítne plnit</div>
+        <div class="cons-desc">Škoda způsobená zanedbáním údržby je standardně zamítnuta. Platíte vše ze své kapsy, bez šance na odvolání.</div>
+      </div>
+    </div>
+    <div class="cons-item">
+      <div class="cons-num">04</div>
+      <div>
+        <div class="cons-title">Ztráta hodnoty nemovitosti</div>
+        <div class="cons-desc">Při prodeji domu nebo refinancování hypotéky odborný odhadce krov posoudí. Poškozený krov = statisícová sleva nebo neuzavřená hypotéka.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SOLUTION -->
+<section class="section">
+  <div class="section-label">Jak to funguje</div>
+  <h2 class="section-title">Zdravý krov.<br><em>Klidný spánek.</em></h2>
+  <p class="section-intro">Program ZDRAVÝ KROV zachytí problémy dříve, než způsobí škodu. Začíná jednoduše — bezplatnou prohlídkou přímo u vás doma.</p>
+
+  <div class="steps-list">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Vyplníte formulář — do 30 sekund</div>
+        <div class="step-desc">Stačí jméno, telefon a adresa nemovitosti. Ozveme se vám do 24 hodin a domluvíme termín návštěvy.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Přijedeme a odborně prohlédneme krov</div>
+        <div class="step-desc">Náš specialista přijede k vám, dostane se do krovu a zkontroluje vše — vlhkost, dřevokazný hmyz, statiku spojů, stav impregnace. Přesně a důkladně.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Dostanete písemnou zprávu o stavu</div>
+        <div class="step-desc">Přesný a upřímný protokol. Pokud je vše v pořádku, řekneme vám to jasně. Žádné vymyšlené problémy, žádná zbytečná doporučení. Zpráva projde pojišťovnou i hypotečním odhadcem.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Navrhneme řešení — pouze pokud je třeba</div>
+        <div class="step-desc">Ošetřujeme pouze poškozená místa. Cena odpovídá rozsahu práce a je domluvena předem. Po sanaci vystavujeme certifikát a záruku na práci.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER BOX -->
+<div class="offer-section">
+<section class="section">
+  <div class="offer-box">
+    <div class="offer-title">Program ZDRAVÝ KROV</div>
+    <div class="offer-sub">Vše, co získáte v rámci programu</div>
+
+    <ul class="offer-items">
+      <li>
+        <span class="offer-item-name"><i data-lucide="scan-search"></i> Odborná prohlídka krovu na místě</span>
+        <span class="offer-price">ZDARMA</span>
+      </li>
+      <li>
+        <span class="offer-item-name"><i data-lucide="file-text"></i> Písemná zpráva o stavu krovu</span>
+        <span class="offer-price">ZDARMA</span>
+      </li>
+      <li>
+        <span class="offer-item-name"><i data-lucide="droplets"></i> Měření vlhkosti dřevěných prvků</span>
+        <span class="offer-price">ZDARMA</span>
+      </li>
+      <li>
+        <span class="offer-item-name"><i data-lucide="bug"></i> Diagnostika dřevokazného hmyzu</span>
+        <span class="offer-price">ZDARMA</span>
+      </li>
+      <li>
+        <span class="offer-item-name"><i data-lucide="phone"></i> Osobní konzultace doporučených kroků</span>
+        <span class="offer-price">ZDARMA</span>
+      </li>
+      <li style="background: rgba(200,131,42,0.07); margin: 0 -4px; padding: 14px 4px;">
+        <span class="offer-item-name"><i data-lucide="car"></i> Cestovné technika k vám</span>
+        <span class="offer-price" style="color: var(--amber); text-align:right; line-height:1.4;">300 až 1 800 Kč<br><span style="font-size:11px; font-weight:400; color:var(--text-muted);">přesnou částku domluvíme dle lokality</span></span>
+      </li>
+    </ul>
+
+    <div class="offer-total">
+      <div class="offer-total-label">Diagnostika + zpráva</div>
+      <div class="offer-total-price">
+        <div class="offer-total-was">běžně 3 899 Kč</div>
+        <div class="offer-total-free">ZDARMA</div>
+      </div>
+    </div>
+    <div style="font-size:13px; color:var(--text-muted); text-align:center; margin-bottom:28px; line-height:1.6; max-width:420px; margin-left:auto; margin-right:auto;">
+      Jediné co hradíte je cestovné technika — <strong>300 až 1 800 Kč</strong> podle toho, kde se vaše nemovitost nachází. Přesnou částku si domluvíme předem.
+    </div>
+
+    <a href="#form" class="btn-primary">Chci jedno ze 4 míst →</a>
+    <div class="btn-note" style="color:var(--text-muted); margin-top:12px; font-size:13px;">Bez závazku · Přijedeme k vám · Ozveme se do 24 h</div>
+  </div>
+</section>
+</div>
+
+<!-- CREDIBILITY -->
+<div class="cred-bg">
+<section class="section">
+  <div class="section-label">Proč nám věřit</div>
+  <h2 class="section-title">30 let zkušeností.<br>500+ ošetřených objektů.</h2>
+  <p class="section-intro">Sanako vzniklo v roce 1993 jako rodinná firma. Pracujeme poctivě — pro majitele rodinných domů i pro Pražský hrad.</p>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">let v oboru sanací</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">ošetřených objektů</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1993</div>
+      <div class="stat-label">rok založení firmy</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.3★</div>
+      <div class="stat-label">hodnocení na Google</div>
+    </div>
+  </div>
+
+  <div class="clients-block">
+    <p class="clients-heading">Na naší práci můžete narazit po celé Praze a Středočeském kraji&nbsp;…</p>
+    <div class="clients-row">
+      <div class="client-logo"><img src="skanska.svg" alt="Skanska"></div>
+      <div class="client-logo"><img src="metrostav.svg" alt="Metrostav"></div>
+      <div class="client-logo prominent"><img src="prazskyhrad.svg" alt="Pražský hrad"></div>
+      <div class="client-logo"><img src="syner.svg" alt="Syner"></div>
+      <div class="client-logo"><img src="planetum.png" alt="Planetum"></div>
+    </div>
+    <p class="clients-note">Běžně řešíme <strong>rodinné domy, chaty a chalupy</strong> — nebo odstranění plísní a sanaci trámů v bytech. Díky zkušenostem zvládáme i <strong>rozsáhlejší objekty</strong>: školy, kostely, zámky, kulturní památky. Ať je váš krov jakkoliv složitý, <strong>víme si rady</strong>.</p>
+  </div>
+
+  <div class="testimonials">
+
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-author-row">
+          <div class="testimonial-avatar" style="background:#1a73e8;">MŠ</div>
+          <div>
+            <div class="testimonial-name">Martin Šolc</div>
+            <div class="testimonial-meta">2 recenze</div>
+          </div>
+        </div>
+        <img class="testimonial-google-logo" src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google">
+      </div>
+      <div class="testimonial-stars">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+      </div>
+      <div class="testimonial-text">Musím říct, že jsem byl překvapen. Měl jsem problém s tepelným mostem a tím související plísní. Pracovník byl velice ochotný vše vysvětlit. Čekal jsem s recenzí, než jsem si byl jist, že sanace se povedla — nic se neobjevilo, problém zmizel. Identifikovali problém, vyřešili jej. Po zkušenostech s předchozí firmou je to úplně jiný přístup. Big up za služby 🤜</div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-author-row">
+          <div class="testimonial-avatar" style="background:#D29926;">PF</div>
+          <div>
+            <div class="testimonial-name">Petr Fabera</div>
+            <div class="testimonial-meta">Místní průvodce · 330 recenzí</div>
+          </div>
+        </div>
+        <img class="testimonial-google-logo" src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google">
+      </div>
+      <div class="testimonial-stars">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+      </div>
+      <div class="testimonial-text">Odborník ve svém oboru.</div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-author-row">
+          <div class="testimonial-avatar" style="background:#06A10C;">TP</div>
+          <div>
+            <div class="testimonial-name">Tereza Pekařová</div>
+            <div class="testimonial-meta">Místní průvodce · 7 recenzí</div>
+          </div>
+        </div>
+        <img class="testimonial-google-logo" src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google">
+      </div>
+      <div class="testimonial-stars">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+      </div>
+      <div class="testimonial-text">Naprostá spokojenost, mohu jen doporučit.</div>
+      <div class="testimonial-tags">
+        <span class="testimonial-tag">Reagování na podněty</span>
+        <span class="testimonial-tag">Kvalita</span>
+        <span class="testimonial-tag">Profesionalita</span>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-author-row">
+          <div class="testimonial-avatar" style="background:#5f6368;">TC</div>
+          <div>
+            <div class="testimonial-name">Tereza Cónová</div>
+            <div class="testimonial-meta">4 recenze</div>
+          </div>
+        </div>
+        <img class="testimonial-google-logo" src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google">
+      </div>
+      <div class="testimonial-stars">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+      </div>
+      <div class="testimonial-text">Spolupráci s firmou hodnotím pozitivně. Vše mi bylo vysvětleno a byla odvedena kvalitní práce.</div>
+      <div class="testimonial-tags">
+        <span class="testimonial-tag">Reagování na podněty</span>
+        <span class="testimonial-tag">Kvalita</span>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-author-row">
+          <div class="testimonial-avatar" style="background:#021228;">VC</div>
+          <div>
+            <div class="testimonial-name">Vít Chrpa</div>
+            <div class="testimonial-meta">Místní průvodce · 17 recenzí</div>
+          </div>
+        </div>
+        <img class="testimonial-google-logo" src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google">
+      </div>
+      <div class="testimonial-stars">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+      </div>
+      <div class="testimonial-text">Naprosto bezproblémová domluva a kvalitně odvedená práce za domluvenou cenu. Mohu pouze doporučit.</div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-author-row">
+          <div class="testimonial-avatar" style="background:#76522E;">Š</div>
+          <div>
+            <div class="testimonial-name">Šárka</div>
+            <div class="testimonial-meta">1 recenze</div>
+          </div>
+        </div>
+        <img class="testimonial-google-logo" src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google">
+      </div>
+      <div class="testimonial-stars">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+        <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="★">
+      </div>
+      <div class="testimonial-text">Poděkování firmě Sanako, která prováděla likvidaci dřevomorky. Rychlá domluva s technikem, vstřícnost. Vše proběhlo ok.</div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- WHO -->
+<div class="who-bg">
+<section class="section">
+  <div class="who-inner">
+    <div class="who-photo">
+      <div class="who-photo-placeholder"><i data-lucide="hard-hat"></i></div>
+      <div class="who-name-card">
+        <div class="who-name">Petr Novák</div>
+        <div class="who-title">Specialista na sanaci krovů · Sanako</div>
+      </div>
+    </div>
+    <div class="who-text">
+      <h2>Proč jsme program ZDRAVÝ KROV vytvořili</h2>
+      <p>Každý den se setkávám s majiteli domů, kteří netuší, v jakém stavu je jejich krov. Není to jejich chybou — krov je prostě schovaný za podhledem nebo na půdě, kam často nechodíte.</p>
+      <p>Nechci, aby se problém zjistil až ve chvíli, kdy se propadne strop nebo kdy pojišťovna odmítne plnit. Nechci, aby rodina žila v domě, kde se pod střechou šíří plíseň.</p>
+      <p><strong>Chci, aby každý majitel dostal upřímnou zprávu — ještě dříve, než je pozdě.</strong> Proto jsme tento program vytvořili.</p>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:20px;">Rodinná firma Sanako — v oboru od roku 1993. Zakladatel Petr Novák st., v sanacích od roku 1991.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FORM -->
+<div class="form-section" id="form">
+  <div class="form-inner">
+    <div class="form-header">
+      <div class="section-label">Zbývají poslední místa</div>
+      <h2 class="section-title">Zapojte se do programu<br>ZDRAVÝ KROV</h2>
+      <p class="section-intro">Vyplnění zabere méně než 30 sekund. Ozveme se vám do 24 hodin a domluvíme termín prohlídky.</p>
+    </div>
+
+    <div class="form-box">
+      <div class="form-guarantees">
+        <div class="form-guarantee">Diagnostika zdarma</div>
+        <div class="form-guarantee">Cestovné 300 až 1 800 Kč</div>
+        <div class="form-guarantee">Bez závazku</div>
+        <div class="form-guarantee">Odpovíme do 24 h</div>
+      </div>
+
+      <form action="#" method="POST">
+        <div class="form-group">
+          <label>Celé jméno</label>
+          <input type="text" name="name" placeholder="Jan Novák" required>
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" name="phone" placeholder="+420 123 456 789" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" name="email" placeholder="jan@email.cz" required>
+        </div>
+        <div class="form-group">
+          <label>Město / obec, kde se nemovitost nachází</label>
+          <input type="text" name="location" placeholder="Praha, Kladno, Beroun..." required>
+        </div>
+        <div class="form-group">
+          <label>Řešíte již konkrétní problém?</label>
+          <select name="problem">
+            <option value="" disabled selected>Vyberte...</option>
+            <option value="cervetoc">Červotoč nebo jiný dřevokazný hmyz</option>
+            <option value="drevomorka">Dřevomorka / houba na dřevě</option>
+            <option value="plisen">Plíseň na zdivu nebo stropě</option>
+            <option value="nevim">Vidím poškození, ale nevím co to je</option>
+            <option value="preventivni">Zatím žádný problém — chci preventivní prohlídku</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit">Zapojit se do programu ZDRAVÝ KROV →</button>
+      </form>
+      <div class="form-note">Odesláním souhlasíte se zpracováním osobních údajů dle GDPR.<br>Vaše data jsou v bezpečí a nikdy je nepředáváme třetím stranám.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 SANAKO s.r.o. · Specialista na sanaci dřeva, zdiva a likvidaci škůdců</div>
+  <div style="margin-top:6px">
+    <a href="https://www.sanako.cz">sanako.cz</a> &nbsp;·&nbsp;
+    <a href="tel:+420724334444">+420 724 334 444</a> &nbsp;·&nbsp;
+    <a href="#">Ochrana osobních údajů</a>
+  </div>
+</footer>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>
